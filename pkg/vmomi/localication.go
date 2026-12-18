@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
 	"net/http"
 	"strings"
 
@@ -199,9 +200,7 @@ func getCatalogValueFromCache(key string) *string {
 
 func updateCatalogCache(catalogText *string) {
 	catalog := parseCatalog(catalogText)
-	for k, v := range catalog {
-		catalogCache[k] = v
-	}
+	maps.Copy(catalogCache, catalog)
 }
 
 func getCatalogTextFromCache(key string) *string {

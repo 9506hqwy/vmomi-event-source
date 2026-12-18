@@ -5,7 +5,7 @@ import (
 	"encoding/xml"
 	"fmt"
 	"log/slog"
-	"sort"
+	"slices"
 	"strings"
 	"time"
 
@@ -321,10 +321,10 @@ func ToEvents(em *mo.EventManager, events *[]types.BaseEvent) []Event {
 		metrics[i] = ToEvent(em, e)
 	}
 
-	sort.Slice(
+	slices.SortFunc(
 		metrics,
-		func(i, j int) bool {
-			return metrics[j].CreatedTime.After(metrics[i].CreatedTime)
+		func(i, j Event) int {
+			return i.CreatedTime.Compare(j.CreatedTime)
 		},
 	)
 
